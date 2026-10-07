@@ -10,15 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - uses: awalsh128/cache-apt-pkgs-action@latest
-        with:
-          packages: chrpath
-          version: 1.0
+        uses: actions/checkout@v7
 
       - name: Setup Bazel
-        uses: bazel-contrib/setup-bazel@0.12.1
+        uses: bazel-contrib/setup-bazel@0.19.2
         with:
           # Avoid downloading Bazel every time.
           bazelisk-cache: true
@@ -27,6 +22,6 @@ jobs:
           # Share repository cache between workflows.
           repository-cache: true
 
-      - name: version
+      - name: test
         run: |
-          bazelisk version
+          bazelisk test //...

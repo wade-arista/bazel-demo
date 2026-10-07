@@ -1,1 +1,3 @@
 common --lockfile_mode=off
+common --action_env=CCACHE_DISABLE=1
+common --test_output=all
