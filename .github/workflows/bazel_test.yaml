@@ -28,6 +28,12 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           unshare --user --map-root-user true
 
+      - name: run test executables outside sandbox
+        run: |
+            bazelisk build //:drop_privileges_test //:setuid_test
+            sudo bazel-bin/drop_privileges_test
+            sudo bazel-bin/setuid_test
+
       - name: test
         run: |
           bazelisk test //...
