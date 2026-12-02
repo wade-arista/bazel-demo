@@ -22,6 +22,12 @@ jobs:
           # Share repository cache between workflows.
           repository-cache: true
 
+      - name: Enable Linux sandbox user namespaces
+        run: |
+          # Ubuntu's AppArmor restriction prevents Bazel from creating user namespaces.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          unshare --user --map-root-user true
+
       - name: test
         run: |
           bazelisk test //...
