@@ -7,6 +7,11 @@ cc_test(
     tags = ["requires-fakeroot"],
 )
 
+cc_test(
+    name = "drop_privileges_test",
+    srcs = ["drop_privileges.c"],
+    tags = ["requires-fakeroot"],
+)
 sh_test(
     name = "map_test",
     srcs = ["test.sh"],
